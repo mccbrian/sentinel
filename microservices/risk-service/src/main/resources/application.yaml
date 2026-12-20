@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: risk-service
+
+  grpc:
+    server:
+      port: ${GRPC_SERVER_PORT}
+
+server:
+  port: ${SERVER_PORT}

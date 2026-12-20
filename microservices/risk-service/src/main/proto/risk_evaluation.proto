@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package sentinel.risk.v1;
+
+option java_multiple_files = true;
+option java_package = "com.sentinel.riskservice.risk.grpc";
+option java_outer_classname = "RiskEvaluationProto";
+
+service RiskEvaluationService {
+
+  rpc EvaluateRisk(EvaluateRiskRequest)
+      returns (EvaluateRiskResponse);
+}
+
+message EvaluateRiskRequest {
+  string payment_id = 1;
+  string user_id = 2;
+  int64 amount_minor_units = 3;
+  string currency = 4;
+}
+
+enum RiskDecision {
+  RISK_DECISION_UNSPECIFIED = 0;
+  ALLOW = 1;
+  REVIEW = 2;
+  BLOCK = 3;
+}
+
+message EvaluateRiskResponse {
+  string payment_id = 1;
+  RiskDecision decision = 2;
+  string reason_code = 3;
+}
