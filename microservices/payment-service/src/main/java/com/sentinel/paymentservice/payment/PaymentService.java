@@ -1,6 +1,7 @@
 package com.sentinel.paymentservice.payment;
 
 import com.sentinel.paymentservice.common.exception.PaymentNotFoundException;
+import com.sentinel.paymentservice.payment.risk.RiskVerdict;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -28,6 +29,16 @@ public class PaymentService {
     public Payment get(UUID paymentId) {
 
         return paymentRepository.findById(paymentId).orElseThrow(() -> new PaymentNotFoundException(paymentId));
+    }
+
+    @Transactional
+    public Payment applyRiskVerdict(UUID paymentId, RiskVerdict verdict) {
+
+        Payment payment = paymentRepository.findById(paymentId).orElseThrow(() -> new PaymentNotFoundException(paymentId));
+
+        payment.applyRiskVerdict(verdict);
+
+        return payment;
     }
 
 }

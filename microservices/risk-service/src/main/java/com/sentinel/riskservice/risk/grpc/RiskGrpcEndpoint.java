@@ -1,5 +1,10 @@
 package com.sentinel.riskservice.risk.grpc;
 
+import com.sentinel.contracts.risk.v1.EvaluateRiskRequest;
+import com.sentinel.contracts.risk.v1.EvaluateRiskResponse;
+import com.sentinel.contracts.risk.v1.RiskDecision;
+import com.sentinel.contracts.risk.v1.RiskEvaluationServiceGrpc;
+
 import com.sentinel.riskservice.risk.RiskAssessment;
 import com.sentinel.riskservice.risk.RiskEvaluationService;
 import com.sentinel.riskservice.risk.RiskOutcome;
