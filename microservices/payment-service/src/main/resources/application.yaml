@@ -2,6 +2,14 @@ spring:
   application:
     name: payment-service
 
+  grpc:
+    client:
+      channel:
+        risk-service:
+          target: ${RISK_GRPC_TARGET:static://localhost:9091}
+          ssl:
+            enabled: false
+
   datasource:
     url: ${USER_DB_URL}
     username: ${USER_DB_USERNAME}
